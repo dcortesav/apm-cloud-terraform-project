@@ -44,9 +44,9 @@ output "ssh_command" {
 output "access_info" {
   description = "Endpoints and first steps once the deployment is ready."
   value       = <<-EOT
-  Wait ~10-15 minutes for the bootstrap to complete (log on the ECS: ${local.bootstrap_log}).
+  Wait ~5-10 minutes for the bootstrap to complete (log on the ECS: ${local.bootstrap_log}).
 
-  SSH (only from ${var.allowed_source_ip}): ssh root@${huaweicloud_vpc_eip.eip.address}
+  SSH (only from allowed IP): ssh root@${huaweicloud_vpc_eip.eip.address}
 
   Once connected:
     cd ${local.app_directory}
@@ -57,6 +57,7 @@ output "access_info" {
     Node-RED editor: ssh -L 1880:localhost:1880 root@${huaweicloud_vpc_eip.eip.address}  -> http://localhost:1880
     MES frontend:    ssh -L 8080:localhost:8080 root@${huaweicloud_vpc_eip.eip.address}  -> http://localhost:8080
     MES API docs:    ssh -L 8000:localhost:8000 root@${huaweicloud_vpc_eip.eip.address}  -> http://localhost:8000/docs
+    Connect SSH tunnel: ssh -L 8080:localhost:8080 -L 8000:localhost:8000 -L 1880:localhost:1880 root@${huaweicloud_vpc_eip.eip.address}
 
   MES initial admin: admin@hacienda.local
   MES admin password: grep '^ADMIN_PASSWORD=' ${local.app_directory}/.env

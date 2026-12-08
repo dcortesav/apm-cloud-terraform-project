@@ -78,9 +78,9 @@ variable "vpc_dns_servers" {
 }
 
 variable "ecs_flavor" {
-  description = "ECS flavor. Default: s7n.xlarge.2 (4 vCPUs, 8 GiB)."
+  description = "ECS flavor. Default: x0.2u.4g (2 vCPUs, 4 GiB)."
   type        = string
-  default     = "s7n.xlarge.2"
+  default     = "x0.2u.4g"
   nullable    = false
 }
 
